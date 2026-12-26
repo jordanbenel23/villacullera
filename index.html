@@ -2,722 +2,451 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Villa Cullera · Guest App</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Guía para huéspedes de una villa de vacaciones, en español, inglés y francés, con estética cálida marrón y crema. El huésped introduce el PIN de su reserva y solo ve su información: llegada paso a paso con fotos, WiFi, guía del jacuzzi, piscina, normas, salida, guía local y contacto, en un menú de botones. Parecido a una guest app o manual de bienvenida de Airbnb.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-:root {
-  --nude: #f2ebe3;
-  --nude2: #e8dfd5;
-  --nude3: #d4c9bc;
-  --warm: #c4a882;
-  --gold: #b8975a;
-  --brown: #7a5c3e;
-  --dark: #2c1f14;
-  --white: #fdfaf7;
-  --text: #3d2e1e;
-  --text2: #8a7060;
-  --green: #3d6b4f;
-}
-
-body {
-  background: var(--nude);
-  font-family: 'Inter', sans-serif;
-  color: var(--text);
-  min-height: 100vh;
-  max-width: 430px;
-  margin: 0 auto;
-  position: relative;
-}
-
-/* ── HERO ── */
-.hero {
-  background: linear-gradient(160deg, #2c1f14 0%, #4a3020 60%, #7a5030 100%);
-  padding: 52px 28px 44px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: '';
-  position: absolute;
-  bottom: -1px; left: 0; right: 0;
-  height: 28px;
-  background: var(--nude);
-  border-radius: 28px 28px 0 0;
-}
-.hero-bg-text {
-  position: absolute;
-  bottom: 20px; right: -10px;
-  font-family: 'Playfair Display', serif;
-  font-size: 140px;
-  color: rgba(255,255,255,0.04);
-  line-height: 1;
-  pointer-events: none;
-  font-style: italic;
-}
-
-.lang-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
-.villa-badge { font-size: 10px; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
-.lang-pills { display: flex; gap: 6px; }
-.lang-btn {
-  padding: 5px 11px;
-  font-size: 9px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 20px;
-  background: transparent; color: rgba(255,255,255,0.45);
-  cursor: pointer; font-family: 'Inter', sans-serif;
-  transition: all 0.2s;
-}
-.lang-btn.active { background: var(--warm); border-color: var(--warm); color: white; }
-
-.hero-eyebrow { font-size: 9px; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--warm); margin-bottom: 10px; }
-.hero-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; color: white; line-height: 1.1; margin-bottom: 6px; }
-.hero-title em { font-style: italic; color: var(--warm); }
-.hero-season { font-size: 10px; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 28px; }
-
-.hero-address-pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 20px;
-  padding: 8px 16px;
-  font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.55);
-}
-.hero-address-pill span { color: var(--warm); }
-
-/* ── NAV GRID ── */
-.nav-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  padding: 24px 20px 20px;
-}
-
-.nav-card {
-  background: var(--white);
-  border-radius: 18px;
-  padding: 18px 12px 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 12px rgba(44,31,20,0.06);
-}
-.nav-card:active { transform: scale(0.96); }
-.nav-card.active {
-  background: var(--dark);
-  border-color: var(--dark);
-  box-shadow: 0 4px 20px rgba(44,31,20,0.25);
-}
-.nav-card-icon {
-  width: 44px; height: 44px;
-  border-radius: 14px;
-  background: var(--nude);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
-  transition: all 0.2s;
-}
-.nav-card.active .nav-card-icon { background: rgba(255,255,255,0.1); }
-.nav-card-label {
-  font-size: 10px; font-weight: 500; letter-spacing: 0.05em;
-  color: var(--text2); text-align: center; line-height: 1.3;
-  transition: color 0.2s;
-}
-.nav-card.active .nav-card-label { color: rgba(255,255,255,0.7); }
-
-/* ── SECTIONS ── */
-.section { display: none; padding: 8px 20px 100px; animation: fadeUp 0.3s ease; }
-.section.active { display: block; }
-@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-
-.sec-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px; font-weight: 400;
-  color: var(--dark); margin-bottom: 4px;
-}
-.sec-heading em { font-style: italic; color: var(--brown); }
-.sec-sub { font-size: 11px; font-weight: 300; color: var(--text2); letter-spacing: 0.1em; margin-bottom: 24px; }
-
-/* ── CARDS ── */
-.card {
-  background: var(--white);
-  border-radius: 20px;
-  padding: 20px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 16px rgba(44,31,20,0.06);
-}
-.card-label {
-  font-size: 9px; font-weight: 500; letter-spacing: 0.35em;
-  text-transform: uppercase; color: var(--warm); margin-bottom: 14px;
-}
-
-/* ACCESS */
-.access-hero {
-  background: linear-gradient(135deg, var(--dark), #4a3020);
-  border-radius: 20px; padding: 24px; margin-bottom: 12px;
-  position: relative; overflow: hidden;
-}
-.access-hero::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background: linear-gradient(90deg, var(--warm), var(--gold)); }
-.access-hero-label { font-size: 9px; font-weight: 400; letter-spacing: 0.35em; text-transform: uppercase; color: var(--warm); margin-bottom: 18px; }
-.access-row { display: flex; gap: 12px; margin-bottom: 12px; }
-.access-box {
-  flex: 1; background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 14px; padding: 14px;
-}
-.access-box-label { font-size: 8px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
-.access-box-val { font-family: 'Playfair Display', serif; font-size: 22px; color: white; }
-.access-code { color: #e8a87c; font-weight: 500; letter-spacing: 0.1em; }
-.access-keys {
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 14px; padding: 14px;
-}
-.access-keys-label { font-size: 8px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 6px; }
-.key-pill {
-  display: inline-block; background: rgba(255,255,255,0.1);
-  border-radius: 20px; padding: 4px 10px;
-  font-size: 11px; color: rgba(255,255,255,0.7);
-  margin: 2px 3px 2px 0;
-}
-
-/* INFO ROWS */
-.info-row { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(44,31,20,0.06); }
-.info-row:last-child { border-bottom: none; padding-bottom: 0; }
-.info-icon-box {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: var(--nude); display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.info-text { flex: 1; }
-.info-label { font-size: 9px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text2); margin-bottom: 2px; }
-.info-val { font-size: 14px; font-weight: 400; color: var(--dark); }
-
-/* MAP BTN */
-.map-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; padding: 14px;
-  background: var(--dark); color: white;
-  border-radius: 14px; text-decoration: none;
-  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
-  font-family: 'Inter', sans-serif;
-  transition: all 0.2s; margin-top: 14px;
-}
-.map-btn:active { transform: scale(0.97); }
-
-/* WIFI */
-.wifi-card {
-  background: linear-gradient(135deg, #1a2e24, #2a4535);
-  border-radius: 20px; padding: 24px; margin-bottom: 12px;
-  position: relative; overflow: hidden;
-}
-.wifi-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background: linear-gradient(90deg, #3d9e6b, #25D366); }
-.wifi-name-label { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 4px; }
-.wifi-name { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 18px; }
-.wifi-pass-row {
-  background: rgba(0,0,0,0.2); border-radius: 14px;
-  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
-}
-.wifi-pass-label { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 3px; }
-.wifi-pass-val { font-size: 20px; font-weight: 500; color: #4ade80; font-family: monospace; letter-spacing: 0.1em; }
-.copy-btn {
-  background: rgba(255,255,255,0.12); border: none;
-  border-radius: 10px; padding: 8px 14px;
-  color: white; font-size: 10px; font-weight: 500;
-  cursor: pointer; font-family: 'Inter', sans-serif;
-  letter-spacing: 0.1em; transition: all 0.2s;
-}
-.copy-btn:active { transform: scale(0.95); background: rgba(74,222,128,0.3); }
-
-/* RULES */
-.rule-row {
-  display: flex; align-items: flex-start; gap: 14px;
-  padding: 13px 0; border-bottom: 1px solid rgba(44,31,20,0.06);
-}
-.rule-row:last-child { border-bottom: none; }
-.rule-icon-box {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: var(--nude); display: flex; align-items: center; justify-content: center;
-  font-size: 17px; flex-shrink: 0; margin-top: 2px;
-}
-.rule-text { font-size: 13px; font-weight: 300; color: var(--text); line-height: 1.5; padding-top: 8px; }
-
-/* LINK ITEMS */
-.link-item {
-  display: flex; align-items: center; gap: 14px;
-  padding: 13px 16px; border-radius: 14px;
-  text-decoration: none; transition: all 0.2s;
-  background: var(--white); margin-bottom: 8px;
-  box-shadow: 0 1px 8px rgba(44,31,20,0.05);
-}
-.link-item:active { transform: scale(0.98); background: var(--nude); }
-.link-icon-box {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: var(--nude); display: flex; align-items: center;
-  justify-content: center; font-size: 18px; flex-shrink: 0;
-}
-.link-label { flex: 1; font-size: 13px; font-weight: 400; color: var(--dark); }
-.link-chevron { color: var(--nude3); font-size: 16px; }
-
-/* CATEGORY LABEL */
-.cat-label {
-  font-size: 9px; font-weight: 600; letter-spacing: 0.35em;
-  text-transform: uppercase; color: var(--text2);
-  margin: 20px 0 10px; padding-left: 4px;
-}
-
-/* CHECKOUT STEPS */
-.step-row {
-  display: flex; align-items: flex-start; gap: 14px;
-  padding: 13px 0; border-bottom: 1px solid rgba(44,31,20,0.06);
-}
-.step-row:last-child { border-bottom: none; }
-.step-num {
-  width: 30px; height: 30px; border-radius: 10px;
-  background: var(--dark); color: white;
-  font-size: 12px; font-weight: 500;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 2px;
-}
-.step-text { font-size: 13px; font-weight: 300; color: var(--text); line-height: 1.5; padding-top: 6px; }
-
-/* FAREWELL */
-.farewell {
-  background: linear-gradient(135deg, var(--dark), #4a3020);
-  border-radius: 20px; padding: 28px 24px;
-  text-align: center; margin-top: 12px;
-  position: relative; overflow: hidden;
-}
-.farewell::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background: linear-gradient(90deg, var(--warm), var(--gold)); }
-.farewell-stars { font-size: 22px; letter-spacing: 3px; margin-bottom: 12px; }
-.farewell-text {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px; font-style: italic; color: white;
-  line-height: 1.7; margin-bottom: 8px;
-}
-.farewell-sub { font-size: 11px; font-weight: 300; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
-.review-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 24px; background: var(--warm); color: white;
-  border-radius: 14px; text-decoration: none;
-  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
-  font-family: 'Inter', sans-serif; transition: all 0.2s;
-}
-.review-btn:active { transform: scale(0.97); }
-
-/* CONTACT */
-.contact-hero {
-  background: linear-gradient(135deg, var(--dark), #4a3020);
-  border-radius: 20px; padding: 24px; margin-bottom: 12px;
-  position: relative; overflow: hidden;
-}
-.contact-hero::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background: linear-gradient(90deg, var(--warm), var(--gold)); }
-.contact-avatar {
-  width: 56px; height: 56px; border-radius: 18px;
-  background: var(--warm); display: flex; align-items: center; justify-content: center;
-  font-size: 24px; margin-bottom: 14px;
-}
-.contact-name { font-family: 'Playfair Display', serif; font-size: 24px; color: white; margin-bottom: 2px; }
-.contact-role { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm); margin-bottom: 18px; }
-.wa-btn {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  width: 100%; padding: 14px;
-  background: #25D366; color: white;
-  border-radius: 14px; text-decoration: none;
-  font-size: 13px; font-weight: 500;
-  font-family: 'Inter', sans-serif; transition: all 0.2s;
-}
-.wa-btn:active { transform: scale(0.97); }
-
-/* BOTTOM PADDING */
-.bottom-spacer { height: 40px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; min-width: 0; }
+:root { --nude:#f2ebe3; --nude2:#e8dfd5; --nude3:#d4c9bc; --warm:#c4a882; --gold:#b8975a; --brown:#7a5c3e; --dark:#2c1f14; --white:#fdfaf7; --text:#3d2e1e; --text2:#6f5644; --red:#d63131; --blue:#1d86e0; }
+body { background: var(--nude); font-family: 'Inter', sans-serif; color: var(--text); min-height: 100vh; max-width: 430px; margin: 0 auto; position: relative; overflow-x: clip; font-size: 15px; line-height: 1.5; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-bg-text">VC</div>
+<style>
+.hero { background: linear-gradient(160deg, #2c1f14 0%, #4a3020 60%, #7a5030 100%); padding: 48px 28px 52px; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 28px; background: var(--nude); border-radius: 28px 28px 0 0; }
+.hero-bg-text { position: absolute; bottom: 20px; right: -10px; font-family: 'Playfair Display', serif; font-size: 140px; color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none; font-style: italic; }
+.lang-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; gap: 10px; }
+.villa-badge { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.lang-pills { display: flex; gap: 6px; }
+.lang-btn { min-width: 44px; min-height: 36px; padding: 0 11px; font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; background: transparent; color: rgba(255,255,255,0.65); transition: all 0.2s; }
+.lang-btn[aria-pressed=true] { background: var(--warm); border-color: var(--warm); color: white; }
+.hero-eyebrow { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm); margin-bottom: 10px; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; color: white; line-height: 1.1; margin-bottom: 6px; }
+.hero-title em { font-style: italic; color: var(--warm); }
+.hero-season { font-size: 11px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 24px; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; padding: 8px 14px; font-size: 13px; color: rgba(255,255,255,0.8); }
+.hero-pill.stay { background: rgba(196,168,130,0.22); border-color: rgba(196,168,130,0.5); color: #fff; font-weight: 500; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.dot.red { background: var(--red); } .dot.blue { background: var(--blue); }
+.out-btn { background: none; border: 0; color: rgba(255,255,255,0.7); font-size: 13px; text-decoration: underline; min-height: 36px; padding: 0 4px; }
+</style>
+<header class="hero">
+  <div class="hero-bg-text" aria-hidden="true">VC</div>
   <div class="lang-row">
     <div class="villa-badge">Villa Cullera</div>
-    <div class="lang-pills">
-      <button class="lang-btn active" onclick="setLang('es')">ES</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <div class="lang-pills" role="group" aria-label="Idioma / Language">
+      <button class="lang-btn" data-l="es">ES</button><button class="lang-btn" data-l="en">EN</button><button class="lang-btn" data-l="fr">FR</button>
     </div>
   </div>
   <div class="hero-eyebrow" id="t-eyebrow">Guía para huéspedes</div>
-  <div class="hero-title">Bienvenidos a<br><em>Villa Cullera</em></div>
-  <div class="hero-season" id="t-season">Temporada 2026</div>
-  <div class="hero-address-pill">
-    <span>📍</span> Calle Barranc de Palomes 52, Faro de Cullera
-  </div>
+  <h1 class="hero-title"><span id="t-welcome">Bienvenidos a</span><br><em>Villa Cullera</em></h1>
+  <div class="hero-season" id="t-season">Temporada 2027</div>
+  <div class="hero-pills" id="heroPills"><span class="hero-pill"><span aria-hidden="true">📍</span> Faro de Cullera, Valencia</span></div>
+</header>
+
+<style>
+.lock { padding: 26px 20px 60px; }
+.card { background: var(--white); border-radius: 20px; padding: 22px 20px; margin-bottom: 12px; box-shadow: 0 2px 16px rgba(44,31,20,0.06); }
+.card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.pin-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); margin-bottom: 6px; line-height: 1.2; }
+.pin-sub { color: var(--text2); font-size: 14px; margin-bottom: 18px; }
+.pin-input { width: 100%; font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.4em; text-align: center; padding: 14px 10px 14px calc(10px + 0.4em); border: 2px solid var(--nude3); border-radius: 16px; background: var(--nude); color: var(--dark); }
+.pin-input:focus { outline: none; border-color: var(--gold); }
+.dark-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 14px; background: var(--dark); color: white; border: 0; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.06em; margin-top: 12px; transition: all 0.2s; }
+.dark-btn:active { transform: scale(0.97); }
+.dark-btn[disabled] { opacity: .6; }
+.pin-msg { min-height: 22px; margin-top: 10px; font-size: 14px; text-align: center; color: #a3361b; }
+.pin-help { display: block; text-align: center; margin-top: 8px; color: var(--brown); font-size: 14px; }
+.sr { position: absolute; left: -9999px; }
+</style>
+<main id="lock" class="lock">
+  <form class="card" id="pinForm" autocomplete="off">
+    <div class="card-label" id="t-pin-label">Acceso huéspedes</div>
+    <h2 class="pin-title" id="t-pin-title">Introduce tu PIN</h2>
+    <p class="pin-sub" id="t-pin-sub">Son 4 cifras. Te lo enviamos en el mensaje de tu reserva.</p>
+    <label for="pin" class="sr">PIN</label>
+    <input id="pin" class="pin-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="pinMsg">
+    <button class="dark-btn" id="pinBtn" type="submit"><span id="t-pin-btn">Entrar</span></button>
+    <div class="pin-msg" id="pinMsg" role="status"></div>
+    <a class="pin-help" id="pinHelp" href="https://wa.me/34614765492" target="_blank" rel="noopener">¿No encuentras tu PIN? Escríbenos por WhatsApp</a>
+  </form>
+</main>
+
+<style>
+.nav-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; padding: 24px 20px 20px; }
+.nav-card { background: var(--white); border-radius: 18px; padding: 16px 8px 13px; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 2px solid transparent; transition: all 0.2s ease; box-shadow: 0 2px 12px rgba(44,31,20,0.06); color: inherit; }
+.nav-card:active { transform: scale(0.96); }
+.nav-card[aria-current=true] { background: var(--dark); border-color: var(--dark); box-shadow: 0 4px 20px rgba(44,31,20,0.25); }
+.nav-card-icon { width: 44px; height: 44px; border-radius: 14px; background: var(--nude); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.nav-card[aria-current=true] .nav-card-icon { background: rgba(255,255,255,0.1); }
+.nav-card-label { font-size: 12px; font-weight: 500; color: var(--text2); text-align: center; line-height: 1.3; }
+.nav-card[aria-current=true] .nav-card-label { color: rgba(255,255,255,0.85); }
+.section { padding: 8px 20px 60px; animation: fadeUp 0.3s ease; outline: none; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.sec-heading { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--dark); margin-bottom: 4px; line-height: 1.15; }
+.sec-sub { font-size: 13px; color: var(--text2); letter-spacing: 0.06em; margin-bottom: 22px; }
+.access-hero, .dark-card { background: linear-gradient(135deg, var(--dark), #4a3020); border-radius: 20px; padding: 22px; margin-bottom: 12px; position: relative; overflow: hidden; color: #fff; }
+.access-hero::before, .dark-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--warm), var(--gold)); }
+.access-label { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm); margin-bottom: 16px; }
+.access-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 10px; }
+.access-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px 14px; border-left: 4px solid rgba(255,255,255,0.12); }
+.access-box.red { border-left-color: var(--red); } .access-box.blue { border-left-color: var(--blue); }
+.access-box-label { font-size: 11px; letter-spacing: 0.06em; color: rgba(255,255,255,0.65); margin-bottom: 4px; line-height: 1.3; }
+.access-box-val { font-family: 'Playfair Display', serif; font-size: 26px; color: #e8a87c; letter-spacing: 0.08em; }
+.access-box-val.plain { color: #fff; font-size: 19px; letter-spacing: 0; }
+.key-pill { display: inline-block; background: rgba(255,255,255,0.1); border-radius: 20px; padding: 5px 11px; font-size: 13px; color: rgba(255,255,255,0.85); margin: 3px 4px 0 0; }
+.step-card { background: var(--white); border-radius: 20px; padding: 18px; margin-bottom: 12px; box-shadow: 0 2px 16px rgba(44,31,20,0.06); }
+.step-head { display: flex; gap: 14px; align-items: flex-start; }
+.step-num { width: 32px; height: 32px; border-radius: 10px; background: var(--dark); color: white; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--dark); line-height: 1.2; padding-top: 3px; }
+.step-text { font-size: 15px; color: var(--text); margin: 6px 0 0 46px; }
+.fig { position: relative; border-radius: 14px; overflow: hidden; background: var(--nude2); margin-top: 14px; }
+.fig img { width: 100%; height: auto; }
+.crop img { aspect-ratio: 4/3; object-fit: cover; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+.two .fig img { aspect-ratio: 3/4; object-fit: cover; }
+.pin-tag { position: absolute; transform: translate(-50%,-50%); background: var(--white); color: var(--dark); font-size: 13px; font-weight: 600; line-height: 1; padding: 7px 10px; border-radius: 99px; box-shadow: 0 2px 8px rgba(0,0,0,.3); white-space: nowrap; }
+.pin-tag.red { background: var(--red); color: #fff; } .pin-tag.blue { background: var(--blue); color: #fff; }
+.pin-tag.p { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 18px; font-weight: 700; border: 2px solid #fff; }
+.pin-tag.dim { background: #efe9e2; color: #5d4a3a; }
+</style>
+<div id="app" hidden>
+  <nav class="nav-grid" id="grid" aria-label="Menú"></nav>
+  <div id="sections"></div>
 </div>
 
-<!-- NAV GRID -->
-<div class="nav-grid">
-  <div class="nav-card active" onclick="showSection('checkin')" id="nav-checkin">
-    <div class="nav-card-icon">🔑</div>
-    <div class="nav-card-label" id="t-nav-checkin">Check-in</div>
-  </div>
-  <div class="nav-card" onclick="showSection('wifi')" id="nav-wifi">
-    <div class="nav-card-icon">📶</div>
-    <div class="nav-card-label" id="t-nav-wifi">WiFi</div>
-  </div>
-  <div class="nav-card" onclick="showSection('rules')" id="nav-rules">
-    <div class="nav-card-icon">📋</div>
-    <div class="nav-card-label" id="t-nav-rules">Normas</div>
-  </div>
-  <div class="nav-card" onclick="showSection('guide')" id="nav-guide">
-    <div class="nav-card-icon">🗺️</div>
-    <div class="nav-card-label" id="t-nav-guide">Guía local</div>
-  </div>
-  <div class="nav-card" onclick="showSection('checkout')" id="nav-checkout">
-    <div class="nav-card-icon">🚪</div>
-    <div class="nav-card-label" id="t-nav-checkout">Check-out</div>
-  </div>
-  <div class="nav-card" onclick="showSection('contact')" id="nav-contact">
-    <div class="nav-card-icon">💬</div>
-    <div class="nav-card-label" id="t-nav-contact">Contacto</div>
-  </div>
-</div>
-
-<!-- CHECK-IN -->
-<div class="section active" id="section-checkin">
-  <div class="sec-heading" id="t-checkin-heading">Acceso</div>
-  <div class="sec-sub" id="t-checkin-sub">Todo lo que necesitas para entrar</div>
-
-  <div class="access-hero">
-    <div class="access-hero-label" id="t-access-label">Acceso a la vivienda</div>
-    <div class="access-row">
-      <div class="access-box">
-        <div class="access-box-label" id="t-safe-label">Caja fuerte</div>
-        <div class="access-box-val">🔐 <span class="access-code">0152</span></div>
-      </div>
-      <div class="access-box">
-        <div class="access-box-label" id="t-time-label">Check-in</div>
-        <div class="access-box-val" style="font-size:16px;">16:00 – 22:00</div>
-      </div>
-    </div>
-    <div class="access-keys">
-      <div class="access-keys-label" id="t-keys-label">Llaves incluidas</div>
-      <span class="key-pill" id="t-key1">🚪 Entrada</span>
-      <span class="key-pill" id="t-key2">🏠 Vivienda</span>
-      <span class="key-pill" id="t-key3">🏊 Piscina</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-label" id="t-address-label">Dirección</div>
-    <div class="info-row">
-      <div class="info-icon-box">📍</div>
-      <div class="info-text">
-        <div class="info-label" id="t-addr-label">Dirección completa</div>
-        <div class="info-val">Calle Barranc de Palomes 52<br>46408 Faro de Cullera, Valencia</div>
-      </div>
-    </div>
-    <div class="info-row">
-      <div class="info-icon-box">🛵</div>
-      <div class="info-text">
-        <div class="info-label" id="t-delivery-label">Para pedidos a domicilio</div>
-        <div class="info-val">Calle Barranc de Palomes 52, Faro de Cullera</div>
-      </div>
-    </div>
-    <a href="https://maps.google.com/?q=Calle+Barranc+de+Palomes+52,+46408+Faro+de+Cullera" target="_blank" class="map-btn">
-      🗺️ <span id="t-map-btn">Abrir en Google Maps</span>
-    </a>
-  </div>
-</div>
-
-<!-- WIFI -->
-<div class="section" id="section-wifi">
-  <div class="sec-heading">WiFi</div>
-  <div class="sec-sub" id="t-wifi-sub">Conexión rápida y gratuita</div>
-
-  <div class="wifi-card">
-    <div class="wifi-name-label" id="t-wifi-net-label">Red WiFi</div>
-    <div class="wifi-name">📶 capblanc52</div>
-    <div class="wifi-pass-row">
-      <div>
-        <div class="wifi-pass-label" id="t-wifi-pass-label">Contraseña</div>
-        <div class="wifi-pass-val">12345678</div>
-      </div>
-      <button class="copy-btn" onclick="copyWifi()" id="t-copy-btn">Copiar</button>
-    </div>
-  </div>
-
-  <div class="card" style="text-align:center; padding:28px;">
-    <div style="font-size:44px; margin-bottom:10px;">📱</div>
-    <div style="font-size:13px; font-weight:300; color:var(--text2); line-height:1.6;" id="t-wifi-tip">
-      Conéctate a <strong style="color:var(--dark)">capblanc52</strong><br>e introduce la contraseña
-    </div>
-  </div>
-</div>
-
-<!-- NORMAS -->
-<div class="section" id="section-rules">
-  <div class="sec-heading" id="t-rules-heading">Normas</div>
-  <div class="sec-sub" id="t-rules-sub">Por favor, respétalas durante tu estancia</div>
-
-  <div class="card">
-    <div class="rule-row"><div class="rule-icon-box">🚭</div><div class="rule-text" id="t-r1">No fumar en el interior de la vivienda</div></div>
-    <div class="rule-row"><div class="rule-icon-box">🎉</div><div class="rule-text" id="t-r2">No se permiten fiestas ni eventos</div></div>
-    <div class="rule-row"><div class="rule-icon-box">🔇</div><div class="rule-text" id="t-r3">Silencio a partir de las 23:00h</div></div>
-    <div class="rule-row"><div class="rule-icon-box">🐾</div><div class="rule-text" id="t-r4">No se admiten mascotas sin autorización</div></div>
-    <div class="rule-row"><div class="rule-icon-box">💎</div><div class="rule-text" id="t-r5">Cuida la vivienda como si fuera tuya</div></div>
-    <div class="rule-row"><div class="rule-icon-box">🙏</div><div class="rule-text" id="t-r6">Cualquier incidencia, avisa al co-anfitrión</div></div>
-  </div>
-</div>
-
-<!-- GUÍA -->
-<div class="section" id="section-guide">
-  <div class="sec-heading" id="t-guide-heading">Guía local</div>
-  <div class="sec-sub" id="t-guide-sub">Lo mejor de Cullera y Valencia</div>
-
-  <div class="cat-label" id="t-cat-restaurants">🍽️ Restaurantes</div>
-  <a class="link-item" href="https://share.google/GO6avR9xROcN6oMjE" target="_blank"><div class="link-icon-box">🦑</div><div class="link-label">Perla Negra</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/9JLzyAkCczKKjxhm1" target="_blank"><div class="link-icon-box">🐟</div><div class="link-label">El Rincón del Faro</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/U4c8H1a5Pcd3alr5S" target="_blank"><div class="link-icon-box">🥘</div><div class="link-label">Casa Salvador</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/1fkvWBoJI0tITSl5M" target="_blank"><div class="link-icon-box">🌊</div><div class="link-label">Mar de Oro</div><div class="link-chevron">›</div></a>
-
-  <div class="cat-label" id="t-cat-visit">🏰 Qué visitar</div>
-  <a class="link-item" href="https://share.google/pTkd9MpmX5b5A4YGn" target="_blank"><div class="link-icon-box">🏯</div><div class="link-label">Castillo de Cullera</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/vW8Et4l5T5cqLGGNA" target="_blank"><div class="link-icon-box">💡</div><div class="link-label">Faro de Cullera</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/P13JZBtNhs6uLDKE8" target="_blank"><div class="link-icon-box">🐉</div><div class="link-label">La Cueva del Dragut</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/aK034MLPtTmn0pVoE" target="_blank"><div class="link-icon-box">🎢</div><div class="link-label" id="t-aquo">Aquopolis — Parque Acuático</div><div class="link-chevron">›</div></a>
-
-  <div class="cat-label" id="t-cat-nature">🌿 Naturaleza</div>
-  <a class="link-item" href="https://share.google/3r8Iy8FVuKtmcu61q" target="_blank"><div class="link-icon-box">🦢</div><div class="link-label">Reserva Natural Estany de Cullera</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/tUPNKFGttxHYhdjdW" target="_blank"><div class="link-icon-box">🐦</div><div class="link-label" id="t-azud">Azud de la Marquesa — Aves</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/MtnPuMBX8ZkjyqtrA" target="_blank"><div class="link-icon-box">🚣</div><div class="link-label" id="t-boat">Paseos en barca en Cullera</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/m8HkoyioIbD4fVJU3" target="_blank"><div class="link-icon-box">🌅</div><div class="link-label">Parque Natural de la Albufera</div><div class="link-chevron">›</div></a>
-
-  <div class="cat-label" id="t-cat-routes">🥾 Rutas</div>
-  <a class="link-item" href="https://share.google/7XfM9ViTDkg3TUT2p" target="_blank"><div class="link-icon-box">🌐</div><div class="link-label">Wikiloc · Bola Meteorológica</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/0kSrV7tBmeaZxvUbu" target="_blank"><div class="link-icon-box">🏖️</div><div class="link-label">Wikiloc · Desembocadura del Júcar</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/ycQVwo3LEOHCgC1cm" target="_blank"><div class="link-icon-box">⛰️</div><div class="link-label">Wikiloc · Montaña, Castillo y Faro</div><div class="link-chevron">›</div></a>
-
-  <div class="cat-label" id="t-cat-valencia">🏙️ Valencia ciudad</div>
-  <a class="link-item" href="https://share.google/fZfZLuPqPfhh3ezzo" target="_blank"><div class="link-icon-box">🚀</div><div class="link-label">Ciudad de las Artes y las Ciencias</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/9EMZ2FqP1MhWRbxTV" target="_blank"><div class="link-icon-box">🦁</div><div class="link-label">BIOPARC Valencia</div><div class="link-chevron">›</div></a>
-  <a class="link-item" href="https://share.google/311IHPVp39BTQSw05" target="_blank"><div class="link-icon-box">🗼</div><div class="link-label">Torres de Serranos</div><div class="link-chevron">›</div></a>
-
-  <div class="cat-label" id="t-cat-useful">🛒 Útil</div>
-  <a class="link-item" href="https://share.google/u8MPqRXc8bXQGY7Mu" target="_blank"><div class="link-icon-box">🛍️</div><div class="link-label" id="t-supermarket">Consum Supermercado</div><div class="link-chevron">›</div></a>
-</div>
-
-<!-- CHECK-OUT -->
-<div class="section" id="section-checkout">
-  <div class="sec-heading" id="t-co-heading">Check-out</div>
-  <div class="sec-sub" id="t-co-sub">Antes de las 11:00h</div>
-
-  <div class="card">
-    <div class="card-label" id="t-co-card-label">Antes de salir, por favor</div>
-    <div class="step-row"><div class="step-num">1</div><div class="step-text" id="t-s1">Quita las sábanas y déjalas en el suelo</div></div>
-    <div class="step-row"><div class="step-num">2</div><div class="step-text" id="t-s2">Apaga todas las luces y electrodomésticos</div></div>
-    <div class="step-row"><div class="step-num">3</div><div class="step-text" id="t-s3">Cierra todas las ventanas y puertas</div></div>
-    <div class="step-row"><div class="step-num">4</div><div class="step-text" id="t-s4">Devuelve las llaves a la caja fuerte · código 0152</div></div>
-    <div class="step-row"><div class="step-num">5</div><div class="step-text" id="t-s5">Check-out antes de las 11:00h</div></div>
-  </div>
-
-  <div class="farewell">
-    <div class="farewell-stars">★★★★★</div>
-    <div class="farewell-text" id="t-farewell">
-      Gracias por elegir Villa Cullera.<br>
-      ¡Buen viaje de vuelta y hasta pronto! 🌊
-    </div>
-    <div class="farewell-sub" id="t-farewell-sub">Si os ha gustado, una reseña de 5 estrellas nos ayuda muchísimo 🙏</div>
-    <a href="https://www.airbnb.com" target="_blank" class="review-btn">
-      ⭐ <span id="t-review-btn">Dejar reseña en Airbnb</span>
-    </a>
-  </div>
-</div>
-
-<!-- CONTACTO -->
-<div class="section" id="section-contact">
-  <div class="sec-heading" id="t-contact-heading">Contacto</div>
-  <div class="sec-sub" id="t-contact-sub">Estamos aquí para ayudarte</div>
-
-  <div class="contact-hero">
-    <div class="contact-avatar">👤</div>
-    <div class="contact-name">Jordan B.</div>
-    <div class="contact-role" id="t-contact-role">Co-anfitrión · Villa Cullera</div>
-    <a href="https://wa.me/34614765492" target="_blank" class="wa-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.845L.057 23.617a.75.75 0 0 0 .92.92l5.772-1.471A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.853 0-3.587-.5-5.084-1.375l-.36-.214-3.733.952.968-3.636-.235-.374A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-      <span id="t-wa-btn">Escríbeme por WhatsApp</span>
-    </a>
-  </div>
-
-  <div class="card">
-    <div class="card-label" id="t-location-label">Ubicación</div>
-    <div class="info-row">
-      <div class="info-icon-box">📍</div>
-      <div class="info-text">
-        <div class="info-label">Villa Cullera</div>
-        <div class="info-val">Calle Barranc de Palomes 52<br>46408 Faro de Cullera, Valencia</div>
-      </div>
-    </div>
-    <a href="https://maps.google.com/?q=Calle+Barranc+de+Palomes+52,+46408+Faro+de+Cullera" target="_blank" class="map-btn">
-      🗺️ <span id="t-map-btn2">Abrir en Google Maps</span>
-    </a>
-  </div>
-</div>
-
+<style>
+.info-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.info-icon-box, .rule-icon-box, .link-icon-box { width: 40px; height: 40px; border-radius: 12px; background: var(--nude); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.info-val { font-size: 15px; color: var(--dark); }
+.wifi-card { background: linear-gradient(135deg, #1a2e24, #2a4535); border-radius: 20px; padding: 22px; margin-bottom: 12px; position: relative; overflow: hidden; color: #fff; }
+.wifi-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, #3d9e6b, #25D366); }
+.wifi-floor { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.wifi-name { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 16px; overflow-wrap: anywhere; }
+.wifi-pass-row { background: rgba(0,0,0,0.2); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wifi-pass-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 2px; }
+.wifi-pass-val { font-size: 20px; font-weight: 500; color: #4ade80; font-family: monospace; letter-spacing: 0.1em; }
+.copy-btn { background: rgba(255,255,255,0.14); border: none; border-radius: 10px; min-height: 40px; padding: 0 14px; color: white; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+.tip { display: flex; gap: 12px; align-items: flex-start; }
+.tip-icon { font-size: 22px; line-height: 1; }
+.tip p { font-size: 15px; color: rgba(255,255,255,0.9); }
+.levels { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; margin: 12px 0 0 46px; }
+.levels div { background: var(--nude); border-radius: 12px; padding: 9px 10px; }
+.levels b { display: block; font-size: 14px; color: var(--blue); }
+.levels span { font-size: 13px; color: var(--text2); }
+.rule-row { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(44,31,20,0.07); }
+.rule-row:last-of-type { border-bottom: none; }
+.rule-text { font-size: 15px; color: var(--text); line-height: 1.5; padding-top: 2px; }
+.rule-text b { display: block; font-weight: 600; color: var(--dark); }
+.check-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(44,31,20,0.07); cursor: pointer; }
+.check-row:last-child { border-bottom: none; padding-bottom: 0; }
+.check-row input { width: 26px; height: 26px; flex: none; accent-color: var(--dark); margin: 1px 0 0; }
+.check-row span { font-size: 15px; line-height: 1.45; }
+.check-row input:checked + span { text-decoration: line-through; color: var(--text2); }
+.farewell { text-align: center; }
+.farewell-stars { font-size: 22px; letter-spacing: 3px; margin-bottom: 10px; color: var(--warm); }
+.farewell-text { font-family: 'Playfair Display', serif; font-size: 20px; font-style: italic; color: white; line-height: 1.5; margin-bottom: 8px; }
+.farewell-sub { font-size: 14px; color: rgba(255,255,255,0.75); }
+.cat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text2); margin: 20px 0 10px; padding-left: 4px; }
+.link-item { display: flex; align-items: center; gap: 14px; padding: 9px 16px; border-radius: 14px; text-decoration: none; background: var(--white); margin-bottom: 8px; box-shadow: 0 1px 8px rgba(44,31,20,0.05); min-height: 56px; }
+.link-item:active { transform: scale(0.98); background: var(--nude); }
+.link-label { flex: 1; font-size: 15px; color: var(--dark); }
+.link-chevron { color: var(--nude3); font-size: 18px; }
+.contact-avatar { width: 56px; height: 56px; border-radius: 18px; background: var(--warm); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 14px; }
+.contact-name { font-family: 'Playfair Display', serif; font-size: 24px; color: white; margin-bottom: 2px; }
+.contact-role { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warm); margin-bottom: 18px; }
+.wa-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 14px; background: #1f9d55; color: white; border-radius: 14px; text-decoration: none; font-size: 14px; font-weight: 600; }
+.wa-num { text-align: center; margin-top: 10px; font-size: 14px; color: rgba(255,255,255,0.75); }
+.ghost-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 10px; background: transparent; border: 1.5px solid var(--dark); color: var(--dark); border-radius: 14px; font-size: 14px; font-weight: 500; }
+.bottom-spacer { height: 40px; }
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 12px 18px; border-radius: 99px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9; }
+.toast.on { opacity: 1; }
+</style>
 <div class="bottom-spacer"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-function showSection(id) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-card').forEach(b => b.classList.remove('active'));
-  document.getElementById('section-' + id).classList.add('active');
-  document.getElementById('nav-' + id).classList.add('active');
-  window.scrollTo({ top: document.querySelector('.nav-grid').offsetTop - 10, behavior: 'smooth' });
-}
+{
+// Códigos y WiFi cifrados por anuncio (AES-GCM). Solo se descifran con el PIN correcto.
+const VAULT = {"s":"9e9RDVcKnRmTsxRXqpHPyw==","n":310000,"b":[{"i":"l00aiML9OXwSyP96","c":"XCYgdQ57HDZtbDNlFKmN0yxh8wgydIGcT85wRwVulhCbcpyt7PMgntraUPYZjs3UWVYdGK+lI+Hlc9ComtvmGbeMjl2kHeOMvPUKCFZpBnTRQR2i7FEUCWmCXMZlN34wJIZWoGxSAayNo+cwakYmq/mJA0/0BGS5WN1mpyJ5X7FcgeeWLlYjcQjvyvy5cIjr6PFSUA=="},{"i":"gzQ5tn9+uEUUq5E6","c":"RpmtKsbEURmEO4bjj9sE9KNMOOylRfSEtJhzLcAwLbG3Eg8VlchVD/zFES/9MOYrq8l+vbvjcQgOfdr++bKLIZg6Ge5RMxs+o7Rr4DVWD0oEeTdMy7QdFByksGb6vR9i+rcJYA=="},{"i":"0NYZjLwbkVvVO9mi","c":"xrhDGrSJ5yfMZe0DcsFWVZMya3dAKAP18nKqxU5eRvEaUIkOOTF37h07/WwdL2g4IkLEu0Q4Bq5ar5vA4bCvffs/9EEElZdxM59De7Ss0CHQ+nBn2H8="}]};
 
-function copyWifi() {
-  navigator.clipboard.writeText('12345678').then(() => {
-    const btn = document.getElementById('t-copy-btn');
-    const orig = btn.textContent;
-    btn.textContent = '✓';
-    setTimeout(() => btn.textContent = orig, 2000);
-  });
-}
+const IMG = 'img/';
+const WA = '34614765492', WA_TXT = '+34 614 76 54 92';
+const ADDR = 'Calle Barranc de Palomes 52, 46408 Faro de Cullera, Valencia';
+const MAPS = 'https://maps.google.com/?q=39.1833313,-0.2292206';
+const SZ = {"exterior":[720,742],"futbolin":[720,960],"gate":[720,960],"handle":[720,405],"jac-bubbles":[576,664],"jac-cover":[576,390],"jac-lid":[576,640],"jac-panel":[576,315],"jac-plug":[576,764],"jac-strap":[576,694],"kb-arriba":[720,806],"kb-loft":[720,806],"kb-villa":[720,806],"lobby-arriba":[720,960],"lobby-loft":[720,960],"lobby-villa":[720,960],"maindoor":[720,960],"map":[763,1135],"pool":[720,960]};
+const NEAR = [
+ ['rest',[['🦑','Perla Negra','https://share.google/GO6avR9xROcN6oMjE'],['🐟','El Rincón del Faro','https://share.google/9JLzyAkCczKKjxhm1'],['🥘','Casa Salvador','https://share.google/U4c8H1a5Pcd3alr5S'],['🌊','Mar de Oro','https://share.google/1fkvWBoJI0tITSl5M']]],
+ ['visit',[['🏯','Castillo de Cullera','https://share.google/pTkd9MpmX5b5A4YGn'],['💡','Faro de Cullera','https://share.google/vW8Et4l5T5cqLGGNA'],['🐉','La Cueva del Dragut','https://share.google/P13JZBtNhs6uLDKE8'],['🎢','@aquo','https://share.google/aK034MLPtTmn0pVoE']]],
+ ['nature',[['🦢','Reserva Natural Estany de Cullera','https://share.google/3r8Iy8FVuKtmcu61q'],['🐦','@azud','https://share.google/tUPNKFGttxHYhdjdW'],['🚣','@boat','https://share.google/MtnPuMBX8ZkjyqtrA'],['🌅','Parque Natural de la Albufera','https://share.google/m8HkoyioIbD4fVJU3']]],
+ ['routes',[['🌐','Wikiloc · Bola Meteorológica','https://share.google/7XfM9ViTDkg3TUT2p'],['🏖️','Wikiloc · Desembocadura del Júcar','https://share.google/0kSrV7tBmeaZxvUbu'],['⛰️','Wikiloc · Montaña, Castillo y Faro','https://share.google/ycQVwo3LEOHCgC1cm']]],
+ ['vlc',[['🚀','Ciudad de las Artes y las Ciencias','https://share.google/fZfZLuPqPfhh3ezzo'],['🦁','BIOPARC Valencia','https://share.google/9EMZ2FqP1MhWRbxTV'],['🗼','Torres de Serranos','https://share.google/311IHPVp39BTQSw05']]],
+ ['useful',[['🛍️','@super','https://share.google/u8MPqRXc8bXQGY7Mu']]]
+];
+const TILES = [['arr','🔑'],['wifi','📶'],['jac','🛁'],['pool','🏊'],['house','🏠'],['rules','📋'],['out','🚪'],['near','🗺️'],['help','💬']];
 
 const T = {
-  es: {
-    eyebrow:'Guía para huéspedes', season:'Temporada 2026',
-    navCheckin:'Check-in', navWifi:'WiFi', navRules:'Normas', navGuide:'Guía local', navCheckout:'Check-out', navContact:'Contacto',
-    checkinHeading:'Acceso', checkinSub:'Todo lo que necesitas para entrar',
-    accessLabel:'Acceso a la vivienda', safeLabel:'Caja fuerte', timeLabel:'Check-in',
-    keysLabel:'Llaves incluidas', key1:'🚪 Entrada', key2:'🏠 Vivienda', key3:'🏊 Piscina',
-    addressLabel:'Dirección', addrLabel:'Dirección completa', deliveryLabel:'Para pedidos a domicilio',
-    mapBtn:'Abrir en Google Maps', mapBtn2:'Abrir en Google Maps',
-    wifiSub:'Conexión rápida y gratuita', wifiNetLabel:'Red WiFi', wifiPassLabel:'Contraseña', copyBtn:'Copiar',
-    wifiTip:'Conéctate a <strong style="color:var(--dark)">capblanc52</strong><br>e introduce la contraseña',
-    rulesHeading:'Normas', rulesSub:'Por favor, respétalas durante tu estancia',
-    r1:'No fumar en el interior de la vivienda', r2:'No se permiten fiestas ni eventos',
-    r3:'Silencio a partir de las 23:00h', r4:'No se admiten mascotas sin autorización',
-    r5:'Cuida la vivienda como si fuera tuya', r6:'Cualquier incidencia, avisa al co-anfitrión',
-    guideHeading:'Guía local', guideSub:'Lo mejor de Cullera y Valencia',
-    catRestaurants:'🍽️ Restaurantes', catVisit:'🏰 Qué visitar', catNature:'🌿 Naturaleza',
-    catRoutes:'🥾 Rutas', catValencia:'🏙️ Valencia ciudad', catUseful:'🛒 Útil',
-    aquo:'Aquopolis — Parque Acuático', azud:'Azud de la Marquesa — Aves',
-    boat:'Paseos en barca en Cullera', supermarket:'Consum Supermercado',
-    coHeading:'Check-out', coSub:'Antes de las 11:00h', coCardLabel:'Antes de salir, por favor',
-    s1:'Quita las sábanas y déjalas en el suelo', s2:'Apaga todas las luces y electrodomésticos',
-    s3:'Cierra todas las ventanas y puertas', s4:'Devuelve las llaves a la caja fuerte · código 0152',
-    s5:'Check-out antes de las 11:00h',
-    farewell:'Gracias por elegir Villa Cullera.<br>¡Buen viaje de vuelta y hasta pronto! 🌊',
-    farewellSub:'Si os ha gustado, una reseña de 5 estrellas nos ayuda muchísimo 🙏',
-    reviewBtn:'Dejar reseña en Airbnb',
-    contactHeading:'Contacto', contactSub:'Estamos aquí para ayudarte',
-    contactRole:'Co-anfitrión · Villa Cullera', waBtn:'Escríbeme por WhatsApp',
-    locationLabel:'Ubicación'
-  },
-  en: {
-    eyebrow:'Guest Guide', season:'Season 2026',
-    navCheckin:'Check-in', navWifi:'WiFi', navRules:'House Rules', navGuide:'Local Guide', navCheckout:'Check-out', navContact:'Contact',
-    checkinHeading:'Access', checkinSub:'Everything you need to get in',
-    accessLabel:'Property access', safeLabel:'Safe box', timeLabel:'Check-in',
-    keysLabel:'Keys included', key1:'🚪 Entrance', key2:'🏠 Apartment', key3:'🏊 Pool',
-    addressLabel:'Address', addrLabel:'Full address', deliveryLabel:'For food delivery',
-    mapBtn:'Open in Google Maps', mapBtn2:'Open in Google Maps',
-    wifiSub:'Fast & free connection', wifiNetLabel:'WiFi Network', wifiPassLabel:'Password', copyBtn:'Copy',
-    wifiTip:'Connect to <strong style="color:var(--dark)">capblanc52</strong><br>and enter the password',
-    rulesHeading:'House Rules', rulesSub:'Please respect them during your stay',
-    r1:'No smoking inside the property', r2:'No parties or events allowed',
-    r3:'Quiet hours after 23:00', r4:'No pets without prior authorisation',
-    r5:'Please take care of the property', r6:'Report any issue to the co-host',
-    guideHeading:'Local Guide', guideSub:'The best of Cullera & Valencia',
-    catRestaurants:'🍽️ Restaurants', catVisit:'🏰 What to visit', catNature:'🌿 Nature',
-    catRoutes:'🥾 Hiking routes', catValencia:'🏙️ Valencia city', catUseful:'🛒 Useful',
-    aquo:'Aquopolis — Water Park', azud:'Azud de la Marquesa — Birdwatching',
-    boat:'Boat trips in Cullera', supermarket:'Consum Supermarket',
-    coHeading:'Check-out', coSub:'Before 11:00', coCardLabel:'Before you leave, please',
-    s1:'Strip the beds and leave the sheets on the floor', s2:'Turn off all lights and appliances',
-    s3:'Close all windows and doors', s4:'Return keys to the safe · code 0152',
-    s5:'Check-out before 11:00',
-    farewell:'Thank you for choosing Villa Cullera.<br>Safe travels and see you soon! 🌊',
-    farewellSub:'If you enjoyed your stay, a 5-star review means the world to us 🙏',
-    reviewBtn:'Leave a review on Airbnb',
-    contactHeading:'Contact', contactSub:'We are here to help',
-    contactRole:'Co-host · Villa Cullera', waBtn:'Message me on WhatsApp',
-    locationLabel:'Location'
-  },
-  fr: {
-    eyebrow:'Guide des hôtes', season:'Saison 2026',
-    navCheckin:'Arrivée', navWifi:'WiFi', navRules:'Règles', navGuide:'Guide', navCheckout:'Départ', navContact:'Contact',
-    checkinHeading:'Accès', checkinSub:'Tout ce dont vous avez besoin pour entrer',
-    accessLabel:'Accès au logement', safeLabel:'Coffre-fort', timeLabel:'Arrivée',
-    keysLabel:'Clés incluses', key1:'🚪 Entrée', key2:'🏠 Appartement', key3:'🏊 Piscine',
-    addressLabel:'Adresse', addrLabel:'Adresse complète', deliveryLabel:'Pour les livraisons',
-    mapBtn:'Ouvrir dans Google Maps', mapBtn2:'Ouvrir dans Google Maps',
-    wifiSub:'Connexion rapide et gratuite', wifiNetLabel:'Réseau WiFi', wifiPassLabel:'Mot de passe', copyBtn:'Copier',
-    wifiTip:'Connectez-vous à <strong style="color:var(--dark)">capblanc52</strong><br>et entrez le mot de passe',
-    rulesHeading:'Règles', rulesSub:'Merci de les respecter pendant votre séjour',
-    r1:'Il est interdit de fumer à l\'intérieur', r2:'Les fêtes ne sont pas autorisées',
-    r3:'Silence après 23h00', r4:'Animaux non acceptés sans autorisation',
-    r5:'Prenez soin du logement', r6:'Signalez tout problème à l\'hôte',
-    guideHeading:'Guide local', guideSub:'Le meilleur de Cullera et Valence',
-    catRestaurants:'🍽️ Restaurants', catVisit:'🏰 À visiter', catNature:'🌿 Nature',
-    catRoutes:'🥾 Randonnées', catValencia:'🏙️ Valence', catUseful:'🛒 Pratique',
-    aquo:'Aquopolis — Parc aquatique', azud:'Azud de la Marquesa — Oiseaux',
-    boat:'Promenades en barque', supermarket:'Supermarché Consum',
-    coHeading:'Départ', coSub:'Avant 11h00', coCardLabel:'Avant de partir, merci de',
-    s1:'Retirer les draps des lits et les laisser sur le sol', s2:'Éteindre lumières et appareils',
-    s3:'Fermer toutes les fenêtres et portes', s4:'Remettre les clés dans le coffre · code 0152',
-    s5:'Quitter le logement avant 11h00',
-    farewell:'Merci d\'avoir choisi Villa Cullera.<br>Bon retour et à très bientôt ! 🌊',
-    farewellSub:'Un avis 5 étoiles nous aide énormément 🙏',
-    reviewBtn:'Laisser un avis sur Airbnb',
-    contactHeading:'Contact', contactSub:'Nous sommes là pour vous aider',
-    contactRole:'Co-hôte · Villa Cullera', waBtn:'Écrivez-moi sur WhatsApp',
-    locationLabel:'Localisation'
-  }
-};
+es:{
+ eyebrow:'Guía para huéspedes', welcome:'Bienvenidos a', season:'Temporada 2027',
+ pinLabel:'Acceso huéspedes', pinTitle:'Introduce tu PIN', pinSub:'Son 4 cifras. Te lo enviamos en el mensaje de tu reserva.', pinBtn:'Entrar', pinWait:'Comprobando…', pinBad:'PIN incorrecto. Revisa tu mensaje de reserva.', pinHelp:'¿No encuentras tu PIN? Escríbenos por WhatsApp', logout:'Salir',
+ stays:{villa:'Villa completa · 5 dormitorios',arriba:'Villa de arriba · 3 dormitorios',loft:'Loft de abajo · 2 dormitorios'},
+ tiles:{arr:'Llegada',wifi:'WiFi',jac:'Jacuzzi',pool:'Piscina',house:'La casa',rules:'Normas',out:'Check-out',near:'Guía local',help:'Contacto'},
+ arrH:'Llegada', arrSub:'Entrada autónoma desde las 16:00',
+ yourCodes:'Tus códigos', checkin:'Check-in desde', from16:'16:00', keyring:'En tu llavero', kDoor:'Puerta principal', kPool:'Piscina', kRed:'Llave roja', kBlue:'Llaves azules',
+ boxTop:'Caja de arriba · llaves rojas', boxBot:'Caja de abajo · llaves azules', doorCode:'Manija del loft',
+ s1:['Aparca','Delante de la casa o delante del portón gris.'], gate52:'Verja 52',
+ s2:['Empuja la verja nº 52','No tiene llave ni manija: solo empújala.'],
+ s3:['Coge tus llaves',{villa:'Nada más entrar, en la pared hay dos cajitas. La de arriba tiene las llaves rojas (villa de arriba) y la de abajo las azules (loft).',arriba:'Nada más entrar, en la pared hay dos cajitas. La tuya es la de arriba: dentro están las llaves rojas.',loft:'Nada más entrar, en la pared hay dos cajitas. La tuya es la de abajo: dentro están las llaves azules.'}],
+ boxTopS:'Caja de arriba', boxBotS:'Caja de abajo',
+ s4:['Abre la puerta de la casa','Sube hasta la puerta principal y ábrela con la llave del llavero.'],
+ s5:['Tu puerta en el pasillo',{villa:'Dentro hay tres puertas. La del medio es la villa de arriba (llave roja). La de la derecha es el loft y se abre con código. La de la izquierda es de limpieza.',arriba:'Dentro hay tres puertas. La tuya es la del medio, marcada en rojo: ábrela con la llave roja. La de la izquierda es de limpieza.',loft:'Dentro hay tres puertas. La tuya es la de la derecha, marcada en azul. La de la izquierda es de limpieza.'}],
+ dL:'Limpieza', dM:'Arriba', dR:'Loft',
+ s6:['Manija con código del loft','Marca el código en los botones y baja la manija. Para cerrarla también hay que marcar el código.'],
+ wifiSub:{villa:'Una red por planta, misma contraseña',arriba:'Red de la planta de arriba',loft:'Red del loft'},
+ floorUp:'Planta de arriba · Starlink', floorLoft:'Loft de abajo', pass:'Contraseña', copy:'Copiar', copied:'Copiado',
+ jacSub:'Mismas normas para todos los huéspedes', jacTip:'Enciéndelo unas 2 horas antes de usarlo para que el agua esté caliente.',
+ j1:['Quita la tapa','Suelta las correas atadas a las patas de los sofás y abre los cierres de la tapa.'],
+ j2:['Enchúfalo y pulsa RESET','El enchufe está en la columna. Conéctalo y pulsa el botón RESET.'],
+ j3:['Calienta el agua','El botón rojo del panel calienta el agua.'],
+ j4:['Burbujas: botón azul','Cada toque sube un nivel.'], lv:[['1 toque','Nivel 1'],['2 toques','Nivel 2'],['3 toques','Nivel 3'],['Mantén 3 s','Apagar']],
+ j5:['Al terminar, déjalo como estaba','Apaga las burbujas, pon la tapa, abrocha los cierres y vuelve a atar las correas a las patas de los sofás.'],
+ poolSub:'A unos 3 minutos andando', poolTxt:'Piscina comunitaria por Carrer Barranc de Palomes. La llave está en tu llavero.', poolHours:'Abierta en temporada, de 9:00 a 21:00.', pinHouse:'Villa 52', pinPool:'Piscina',
+ houseH:'La casa', houseSub:'Para que todo funcione bien',
+ house:[['🔌','Calefactores','No los pongas todos al máximo a la vez: salta la luz.'],['🔥','Barbacoa','Déjala limpia como la encontraste y tira las cenizas.'],['⚽','Futbolín','Tápalo con su funda si llueve y al irte.'],['🗑️','Basura','El cubo grande está abajo.']],
+ rulesH:'Normas', rulesSub:'Por favor, respétalas durante tu estancia',
+ rules:[['🚭','No fumar en el interior de la vivienda'],['🎉','No se permiten fiestas ni eventos'],['🔇','Silencio a partir de las 23:00'],['🐾','No se admiten mascotas sin autorización'],['💎','Cuida la vivienda como si fuera tuya'],['🙏','Cualquier incidencia, avísanos por WhatsApp']],
+ outH:'Check-out', outSub:'Antes de las 11:00', outLabel:'Antes de salir, marca cada punto',
+ out:['Quita las sábanas y déjalas en el suelo','Apaga luces, calefactores y aparatos','Cierra ventanas y puertas','Jacuzzi tapado y con las correas atadas','Futbolín tapado','Barbacoa limpia y cenizas tiradas','Basura en el cubo grande de abajo'],
+ outKeys:{villa:'Llaves rojas en la caja de arriba y azules en la de abajo',arriba:'Llaves rojas de vuelta en la caja de arriba',loft:'Puerta cerrada con el código y llaves azules en la caja de abajo'},
+ farewell:'Gracias por elegir Villa Cullera.<br>¡Buen viaje de vuelta y hasta pronto!', farewellSub:'Si te ha gustado, una reseña de 5 estrellas en la app donde reservaste nos ayuda muchísimo.',
+ nearH:'Guía local', nearSub:'Lo mejor de Cullera y Valencia', cat:{rest:'🍽️ Restaurantes',visit:'🏰 Qué visitar',nature:'🌿 Naturaleza',routes:'🥾 Rutas',vlc:'🏙️ Valencia ciudad',useful:'🛒 Útil'},
+ aquo:'Aquopolis — Parque acuático', azud:'Azud de la Marquesa — Aves', boat:'Paseos en barca en Cullera', super:'Consum Supermercado',
+ helpH:'Contacto', helpSub:'Estamos aquí para ayudarte', role:'Co-anfitrión · Villa Cullera', wa:'Escríbeme por WhatsApp', locLabel:'Dirección (también para pedidos)', maps:'Abrir en Google Maps', copyAddr:'Copiar dirección',
+ alt:{ext:'Fachada con la verja 52 y el portón gris del garaje',gate:'Verja de entrada con el número 52 y el buzón',kb:'Pared con las dos cajas de llaves',door:'Puerta principal abierta, vista desde dentro',lobby:'Pasillo con tres puertas',handle:'Manija con botones numerados',strap:'Correa de la funda atada a la pata de un sofá',lid:'Cierre de la tapa del jacuzzi',plug:'Enchufe en la columna de la terraza',panel:'Panel del jacuzzi: botón rojo para calentar y azul para burbujas',bub:'Pulsando el botón de burbujas; la pantalla marca L-2',cover:'Terraza con el jacuzzi tapado',map:'Mapa del camino de la casa a la piscina',pool:'Piscina comunitaria con vistas al mar',fut:'Futbolín tapado con su funda'}
+},
+en:{
+ eyebrow:'Guest guide', welcome:'Welcome to', season:'Season 2027',
+ pinLabel:'Guest access', pinTitle:'Enter your PIN', pinSub:'It has 4 digits. We sent it in your booking message.', pinBtn:'Enter', pinWait:'Checking…', pinBad:'Wrong PIN. Please check your booking message.', pinHelp:'Can’t find your PIN? Message us on WhatsApp', logout:'Log out',
+ stays:{villa:'Whole villa · 5 bedrooms',arriba:'Upstairs villa · 3 bedrooms',loft:'Downstairs loft · 2 bedrooms'},
+ tiles:{arr:'Arrival',wifi:'WiFi',jac:'Hot tub',pool:'Pool',house:'The house',rules:'House rules',out:'Check-out',near:'Local guide',help:'Contact'},
+ arrH:'Arrival', arrSub:'Self check-in from 4 pm',
+ yourCodes:'Your codes', checkin:'Check-in from', from16:'4 pm', keyring:'On your keyring', kDoor:'Main door', kPool:'Pool', kRed:'Red key', kBlue:'Blue keys',
+ boxTop:'Top box · red keys', boxBot:'Bottom box · blue keys', doorCode:'Loft door handle',
+ s1:['Park','In front of the house or in front of the grey garage door.'], gate52:'Gate 52',
+ s2:['Push gate no. 52','It has no key or handle: just push it.'],
+ s3:['Get your keys',{villa:'Right inside, there are two small boxes on the wall. The top one holds the red keys (upstairs villa), the bottom one the blue keys (loft).',arriba:'Right inside, there are two small boxes on the wall. Yours is the top one: the red keys are inside.',loft:'Right inside, there are two small boxes on the wall. Yours is the bottom one: the blue keys are inside.'}],
+ boxTopS:'Top box', boxBotS:'Bottom box',
+ s4:['Open the house door','Go up to the main door and open it with the key on your keyring.'],
+ s5:['Your door in the hallway',{villa:'Inside there are three doors. The middle one is the upstairs villa (red key). The right one is the loft and opens with a code. The left one is a cleaning room.',arriba:'Inside there are three doors. Yours is the middle one, marked in red: open it with the red key. The left one is a cleaning room.',loft:'Inside there are three doors. Yours is the one on the right, marked in blue. The left one is a cleaning room.'}],
+ dL:'Cleaning', dM:'Upstairs', dR:'Loft',
+ s6:['Loft keypad handle','Type the code on the buttons and push the handle down. To lock it, type the code again.'],
+ wifiSub:{villa:'One network per floor, same password',arriba:'Upstairs network',loft:'Loft network'},
+ floorUp:'Upstairs · Starlink', floorLoft:'Downstairs loft', pass:'Password', copy:'Copy', copied:'Copied',
+ jacSub:'Same rules for every guest', jacTip:'Turn it on about 2 hours before you want to use it, so the water is warm.',
+ j1:['Take the cover off','Unclip the straps tied to the sofa legs and open the clips on the lid.'],
+ j2:['Plug in and press RESET','The plug is on the pillar. Plug it in and press the RESET button.'],
+ j3:['Heat the water','The red button on the panel heats the water.'],
+ j4:['Bubbles: blue button','Each press goes up one level.'], lv:[['1 press','Level 1'],['2 presses','Level 2'],['3 presses','Level 3'],['Hold 3 s','Off']],
+ j5:['When you finish, leave it as you found it','Turn the bubbles off, put the lid on, close the clips and tie the straps back to the sofa legs.'],
+ poolSub:'About a 3-minute walk', poolTxt:'Shared community pool along Carrer Barranc de Palomes. The key is on your keyring.', poolHours:'Open in season, 9 am to 9 pm.', pinHouse:'Villa 52', pinPool:'Pool',
+ houseH:'The house', houseSub:'So everything works smoothly',
+ house:[['🔌','Heaters','Don’t run them all at full power at the same time, or the electricity trips.'],['🔥','Barbecue','Leave it clean as you found it and empty the ashes.'],['⚽','Table football','Cover it with its cover if it rains and when you leave.'],['🗑️','Rubbish','The big bin is downstairs.']],
+ rulesH:'House rules', rulesSub:'Please respect them during your stay',
+ rules:[['🚭','No smoking inside the property'],['🎉','No parties or events allowed'],['🔇','Quiet hours after 11 pm'],['🐾','No pets without prior permission'],['💎','Please take care of the property'],['🙏','Report any issue to us on WhatsApp']],
+ outH:'Check-out', outSub:'Before 11 am', outLabel:'Before you leave, tick each item',
+ out:['Strip the beds and leave the sheets on the floor','Turn off lights, heaters and appliances','Close windows and doors','Hot tub covered with straps tied','Table football covered','Barbecue clean and ashes emptied','Rubbish in the big bin downstairs'],
+ outKeys:{villa:'Red keys in the top box and blue keys in the bottom box',arriba:'Red keys back in the top box',loft:'Door locked with the code and blue keys in the bottom box'},
+ farewell:'Thank you for choosing Villa Cullera.<br>Safe travels and see you soon!', farewellSub:'If you enjoyed your stay, a 5-star review on the app you booked with means the world to us.',
+ nearH:'Local guide', nearSub:'The best of Cullera and Valencia', cat:{rest:'🍽️ Restaurants',visit:'🏰 What to visit',nature:'🌿 Nature',routes:'🥾 Hiking routes',vlc:'🏙️ Valencia city',useful:'🛒 Useful'},
+ aquo:'Aquopolis — Water park', azud:'Azud de la Marquesa — Birdwatching', boat:'Boat trips in Cullera', super:'Consum Supermarket',
+ helpH:'Contact', helpSub:'We are here to help', role:'Co-host · Villa Cullera', wa:'Message me on WhatsApp', locLabel:'Address (also for deliveries)', maps:'Open in Google Maps', copyAddr:'Copy address',
+ alt:{ext:'House front with gate 52 and the grey garage door',gate:'Entrance gate with number 52 and the mailbox',kb:'Wall with the two key boxes',door:'Main door open, seen from inside',lobby:'Hallway with three doors',handle:'Door handle with numbered buttons',strap:'Cover strap tied to a sofa leg',lid:'Clip on the hot tub lid',plug:'Socket on the terrace pillar',panel:'Hot tub panel: red button heats, blue button for bubbles',bub:'Pressing the bubbles button; the display shows L-2',cover:'Terrace with the hot tub covered',map:'Map of the walk from the house to the pool',pool:'Community pool with sea view',fut:'Table football under its cover'}
+},
+fr:{
+ eyebrow:'Guide des hôtes', welcome:'Bienvenue à', season:'Saison 2027',
+ pinLabel:'Accès voyageurs', pinTitle:'Saisissez votre PIN', pinSub:'Il a 4 chiffres. Nous vous l’avons envoyé dans le message de votre réservation.', pinBtn:'Entrer', pinWait:'Vérification…', pinBad:'PIN incorrect. Vérifiez le message de votre réservation.', pinHelp:'Vous ne trouvez pas votre PIN ? Écrivez-nous sur WhatsApp', logout:'Quitter',
+ stays:{villa:'Villa entière · 5 chambres',arriba:'Villa du haut · 3 chambres',loft:'Loft du bas · 2 chambres'},
+ tiles:{arr:'Arrivée',wifi:'WiFi',jac:'Jacuzzi',pool:'Piscine',house:'La maison',rules:'Règles',out:'Départ',near:'Guide',help:'Contact'},
+ arrH:'Arrivée', arrSub:'Arrivée autonome à partir de 16h',
+ yourCodes:'Vos codes', checkin:'Arrivée dès', from16:'16h', keyring:'Sur votre trousseau', kDoor:'Porte principale', kPool:'Piscine', kRed:'Clé rouge', kBlue:'Clés bleues',
+ boxTop:'Boîte du haut · clés rouges', boxBot:'Boîte du bas · clés bleues', doorCode:'Poignée du loft',
+ s1:['Garez-vous','Devant la maison ou devant la porte de garage grise.'], gate52:'Portail 52',
+ s2:['Poussez le portail n° 52','Il n’a ni clé ni poignée : il suffit de le pousser.'],
+ s3:['Prenez vos clés',{villa:'Juste en entrant, il y a deux petites boîtes au mur. Celle du haut contient les clés rouges (villa du haut), celle du bas les clés bleues (loft).',arriba:'Juste en entrant, il y a deux petites boîtes au mur. La vôtre est celle du haut : les clés rouges sont dedans.',loft:'Juste en entrant, il y a deux petites boîtes au mur. La vôtre est celle du bas : les clés bleues sont dedans.'}],
+ boxTopS:'Boîte du haut', boxBotS:'Boîte du bas',
+ s4:['Ouvrez la porte de la maison','Montez jusqu’à la porte principale et ouvrez-la avec la clé du trousseau.'],
+ s5:['Votre porte dans le couloir',{villa:'À l’intérieur, il y a trois portes. Celle du milieu est la villa du haut (clé rouge). Celle de droite est le loft, elle s’ouvre avec un code. Celle de gauche est le local de ménage.',arriba:'À l’intérieur, il y a trois portes. La vôtre est celle du milieu, marquée en rouge : ouvrez-la avec la clé rouge. Celle de gauche est le local de ménage.',loft:'À l’intérieur, il y a trois portes. La vôtre est celle de droite, marquée en bleu. Celle de gauche est le local de ménage.'}],
+ dL:'Ménage', dM:'Haut', dR:'Loft',
+ s6:['Poignée à code du loft','Tapez le code sur les boutons et baissez la poignée. Pour la fermer à clé, il faut aussi taper le code.'],
+ wifiSub:{villa:'Un réseau par étage, même mot de passe',arriba:'Réseau de l’étage du haut',loft:'Réseau du loft'},
+ floorUp:'Étage du haut · Starlink', floorLoft:'Loft du bas', pass:'Mot de passe', copy:'Copier', copied:'Copié',
+ jacSub:'Les mêmes règles pour tous', jacTip:'Allumez-le environ 2 heures avant de l’utiliser pour que l’eau soit chaude.',
+ j1:['Retirez le couvercle','Détachez les sangles attachées aux pieds des canapés et ouvrez les clips du couvercle.'],
+ j2:['Branchez et appuyez sur RESET','La prise est sur le pilier. Branchez-la et appuyez sur le bouton RESET.'],
+ j3:['Chauffez l’eau','Le bouton rouge du panneau chauffe l’eau.'],
+ j4:['Bulles : bouton bleu','Chaque appui monte d’un niveau.'], lv:[['1 appui','Niveau 1'],['2 appuis','Niveau 2'],['3 appuis','Niveau 3'],['Maintenir 3 s','Arrêt']],
+ j5:['Après usage, laissez-le comme vous l’avez trouvé','Coupez les bulles, remettez le couvercle, fermez les clips et rattachez les sangles aux pieds des canapés.'],
+ poolSub:'À environ 3 minutes à pied', poolTxt:'Piscine de la résidence par le Carrer Barranc de Palomes. La clé est sur votre trousseau.', poolHours:'Ouverte en saison, de 9h à 21h.', pinHouse:'Villa 52', pinPool:'Piscine',
+ houseH:'La maison', houseSub:'Pour que tout fonctionne bien',
+ house:[['🔌','Chauffages','Ne les mettez pas tous à fond en même temps, sinon le courant saute.'],['🔥','Barbecue','Laissez-le propre comme vous l’avez trouvé et videz les cendres.'],['⚽','Baby-foot','Couvrez-le avec sa housse s’il pleut et en partant.'],['🗑️','Poubelles','La grande poubelle est en bas.']],
+ rulesH:'Règles', rulesSub:'Merci de les respecter pendant votre séjour',
+ rules:[['🚭','Il est interdit de fumer à l’intérieur'],['🎉','Les fêtes ne sont pas autorisées'],['🔇','Silence après 23h'],['🐾','Animaux non acceptés sans autorisation'],['💎','Prenez soin du logement'],['🙏','Signalez tout problème sur WhatsApp']],
+ outH:'Départ', outSub:'Avant 11h', outLabel:'Avant de partir, cochez chaque point',
+ out:['Retirez les draps et laissez-les par terre','Éteignez lumières, chauffages et appareils','Fermez fenêtres et portes','Jacuzzi couvert, sangles attachées','Baby-foot couvert','Barbecue propre et cendres vidées','Poubelles dans le grand bac en bas'],
+ outKeys:{villa:'Clés rouges dans la boîte du haut et bleues dans celle du bas',arriba:'Clés rouges remises dans la boîte du haut',loft:'Porte fermée avec le code et clés bleues dans la boîte du bas'},
+ farewell:'Merci d’avoir choisi Villa Cullera.<br>Bon retour et à très bientôt !', farewellSub:'Si vous avez aimé, un avis 5 étoiles sur l’application où vous avez réservé nous aide énormément.',
+ nearH:'Guide local', nearSub:'Le meilleur de Cullera et Valence', cat:{rest:'🍽️ Restaurants',visit:'🏰 À visiter',nature:'🌿 Nature',routes:'🥾 Randonnées',vlc:'🏙️ Valence',useful:'🛒 Pratique'},
+ aquo:'Aquopolis — Parc aquatique', azud:'Azud de la Marquesa — Oiseaux', boat:'Promenades en barque', super:'Supermarché Consum',
+ helpH:'Contact', helpSub:'Nous sommes là pour vous aider', role:'Co-hôte · Villa Cullera', wa:'Écrivez-moi sur WhatsApp', locLabel:'Adresse (aussi pour les livraisons)', maps:'Ouvrir dans Google Maps', copyAddr:'Copier l’adresse',
+ alt:{ext:'Façade avec le portail 52 et la porte de garage grise',gate:'Portail d’entrée avec le numéro 52 et la boîte aux lettres',kb:'Mur avec les deux boîtes à clés',door:'Porte principale ouverte, vue de l’intérieur',lobby:'Couloir avec trois portes',handle:'Poignée avec boutons numérotés',strap:'Sangle de la housse attachée au pied d’un canapé',lid:'Clip du couvercle du jacuzzi',plug:'Prise sur le pilier de la terrasse',panel:'Panneau du jacuzzi : bouton rouge pour chauffer, bleu pour les bulles',bub:'Appui sur le bouton des bulles ; l’écran affiche L-2',cover:'Terrasse avec le jacuzzi couvert',map:'Plan du chemin de la maison à la piscine',pool:'Piscine de la résidence avec vue mer',fut:'Baby-foot sous sa housse'}
+}};
 
-function setLang(lang) {
-  const t = T[lang];
-  const set = (id, val) => { const el = document.getElementById(id); if(el) el.innerHTML = val; };
-  set('t-eyebrow', t.eyebrow); set('t-season', t.season);
-  set('t-nav-checkin', t.navCheckin); set('t-nav-wifi', t.navWifi);
-  set('t-nav-rules', t.navRules); set('t-nav-guide', t.navGuide);
-  set('t-nav-checkout', t.navCheckout); set('t-nav-contact', t.navContact);
-  set('t-checkin-heading', t.checkinHeading); set('t-checkin-sub', t.checkinSub);
-  set('t-access-label', t.accessLabel); set('t-safe-label', t.safeLabel);
-  set('t-time-label', t.timeLabel); set('t-keys-label', t.keysLabel);
-  set('t-key1', t.key1); set('t-key2', t.key2); set('t-key3', t.key3);
-  set('t-address-label', t.addressLabel); set('t-addr-label', t.addrLabel);
-  set('t-delivery-label', t.deliveryLabel);
-  set('t-map-btn', t.mapBtn); set('t-map-btn2', t.mapBtn2);
-  set('t-wifi-sub', t.wifiSub); set('t-wifi-net-label', t.wifiNetLabel);
-  set('t-wifi-pass-label', t.wifiPassLabel); set('t-copy-btn', t.copyBtn);
-  set('t-wifi-tip', t.wifiTip);
-  set('t-rules-heading', t.rulesHeading); set('t-rules-sub', t.rulesSub);
-  set('t-r1', t.r1); set('t-r2', t.r2); set('t-r3', t.r3);
-  set('t-r4', t.r4); set('t-r5', t.r5); set('t-r6', t.r6);
-  set('t-guide-heading', t.guideHeading); set('t-guide-sub', t.guideSub);
-  set('t-cat-restaurants', t.catRestaurants); set('t-cat-visit', t.catVisit);
-  set('t-cat-nature', t.catNature); set('t-cat-routes', t.catRoutes);
-  set('t-cat-valencia', t.catValencia); set('t-cat-useful', t.catUseful);
-  set('t-aquo', t.aquo); set('t-azud', t.azud);
-  set('t-boat', t.boat); set('t-supermarket', t.supermarket);
-  set('t-co-heading', t.coHeading); set('t-co-sub', t.coSub);
-  set('t-co-card-label', t.coCardLabel);
-  set('t-s1', t.s1); set('t-s2', t.s2); set('t-s3', t.s3);
-  set('t-s4', t.s4); set('t-s5', t.s5);
-  set('t-farewell', t.farewell); set('t-farewell-sub', t.farewellSub);
-  set('t-review-btn', t.reviewBtn);
-  set('t-contact-heading', t.contactHeading); set('t-contact-sub', t.contactSub);
-  set('t-contact-role', t.contactRole); set('t-wa-btn', t.waBtn);
-  set('t-location-label', t.locationLabel);
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem('vc-'+k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem('vc-'+k,v) } catch(e){} }, del(k){ try { localStorage.removeItem('vc-'+k) } catch(e){} } };
+let st = { lang:'es', sec:'arr', checks:{}, d:null };
+
+function pickLang(){ const q = new URLSearchParams(location.search).get('lang'), s = store.get('lang'), n = (navigator.language||'en').slice(0,2); for (const l of [q,s,n]) if (l && T[l]) return l; return 'en'; }
+
+// ---- PIN ----
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function openVault(pin){
+  if (!VAULT || !window.crypto?.subtle) return null;
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(VAULT.s), iterations:VAULT.n, hash:'SHA-256' }, km, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+  for (const b of VAULT.b) {
+    try { const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(b.i) }, key, b64(b.c)); return JSON.parse(new TextDecoder().decode(pt)); } catch(e) {}
+  }
+  return null;
+}
+async function tryPin(pin){
+  const t = T[st.lang], btn = $('pinBtn'), msg = $('pinMsg');
+  if (btn.disabled) return;
+  if (!/^\d{4}$/.test(pin)) { msg.textContent = t.pinBad; return; }
+  btn.disabled = true; $('t-pin-btn').textContent = t.pinWait; msg.textContent = '';
+  let d = null; try { d = await openVault(pin); } catch(e) {}
+  btn.disabled = false; $('t-pin-btn').textContent = t.pinBtn;
+  if (!d) { msg.textContent = t.pinBad; $('pin').select(); return; }
+  st.d = d; st.sec = 'arr'; store.set('unlock', JSON.stringify(d)); render();
+  window.scrollTo({ top: 0 });
+}
+
+// ---- helpers ----
+const P = x => typeof x === 'string' ? x : x[st.d.v];
+const fig = (src, alt, pins='', cls='') => { const z = SZ[src] || [4,3]; return `<div class="fig ${cls}"><img src="${IMG}${src}.jpg" width="${z[0]}" height="${z[1]}" alt="${esc(alt)}" loading="lazy" decoding="async">${pins}</div>`; };
+const tag = (x, y, txt, c='') => `<span class="pin-tag ${c}" style="left:${x}%;top:${y}%">${esc(txt)}</span>`;
+const step = (n, h, p, media='', extra='') => `<div class="step-card"><div class="step-head"><div class="step-num" aria-hidden="true">${n}</div><h3 class="step-title">${esc(h)}</h3></div><p class="step-text">${esc(p)}</p>${extra}${media}</div>`;
+const head = (h, sub) => `<h2 class="sec-heading">${esc(h)}</h2><p class="sec-sub">${esc(sub)}</p>`;
+const box = (label, val, c='') => `<div class="access-box ${c}"><div class="access-box-label">${esc(label)}</div><div class="access-box-val">${esc(val || '—')}</div></div>`;
+
+function sections(id){
+  const t = T[st.lang], d = st.d, v = d.v, red = v !== 'loft', blue = v !== 'arriba';
+  if (id === 'arr') {
+    let codes = '';
+    if (red) codes += box(t.boxTop, d.top, 'red');
+    if (blue) codes += box(t.boxBot, d.bottom, 'blue');
+    if (blue) codes += box(t.doorCode, d.door, 'blue');
+    codes += `<div class="access-box"><div class="access-box-label">${esc(t.checkin)}</div><div class="access-box-val plain">${esc(t.from16)}</div></div>`;
+    const kb = (red ? tag(20,42,t.boxTopS,'red') : '') + (blue ? tag(20,57,t.boxBotS,'blue') : '');
+    const lobby = tag(18,30,t.dL,'dim') + tag(47,22,t.dM, v==='loft'?'dim':'red') + tag(81,22,t.dR, v==='arriba'?'dim':'blue');
+    return head(t.arrH, t.arrSub) +
+      `<div class="access-hero"><div class="access-label">${esc(t.yourCodes)}</div><div class="access-row">${codes}</div>` +
+      `<div class="access-box-label" style="margin-top:6px">${esc(t.keyring)}</div><span class="key-pill">🚪 ${esc(t.kDoor)}</span>${red?`<span class="key-pill">🔴 ${esc(t.kRed)}</span>`:''}${blue?`<span class="key-pill">🔵 ${esc(t.kBlue)}</span>`:''}<span class="key-pill">🏊 ${esc(t.kPool)}</span></div>` +
+      step(1, t.s1[0], t.s1[1], fig('exterior', t.alt.ext, tag(86,41,'P','p') + tag(13,80,'P','p') + tag(40,47,t.gate52))) +
+      step(2, t.s2[0], t.s2[1], fig('gate', t.alt.gate, '', 'crop')) +
+      step(3, t.s3[0], P(t.s3[1]), fig('kb-'+v, t.alt.kb, kb)) +
+      step(4, t.s4[0], t.s4[1], fig('maindoor', t.alt.door, '', 'crop')) +
+      step(5, t.s5[0], P(t.s5[1]), fig('lobby-'+v, t.alt.lobby, lobby)) +
+      (blue ? step(6, t.s6[0], t.s6[1], fig('handle', t.alt.handle)) : '');
+  }
+  if (id === 'wifi') return head('WiFi', t.wifiSub[v]) + (d.wifi || []).map(([floor, n, p]) =>
+    `<div class="wifi-card"><div class="wifi-floor">${esc(floor === 'loft' ? t.floorLoft : t.floorUp)}</div><div class="wifi-name">📶 ${esc(n)}</div><div class="wifi-pass-row"><div><div class="wifi-pass-label">${esc(t.pass)}</div><div class="wifi-pass-val">${esc(p)}</div></div><button class="copy-btn" data-copy="${esc(p)}">${esc(t.copy)}</button></div></div>`).join('');
+  if (id === 'jac') return head(t.tiles.jac, t.jacSub) +
+    `<div class="dark-card tip"><span class="tip-icon" aria-hidden="true">⏱️</span><p>${esc(t.jacTip)}</p></div>` +
+    step(1, t.j1[0], t.j1[1], `<div class="two">${fig('jac-strap', t.alt.strap)}${fig('jac-lid', t.alt.lid)}</div>`) +
+    step(2, t.j2[0], t.j2[1], fig('jac-plug', t.alt.plug, '', 'crop')) +
+    step(3, t.j3[0], t.j3[1], fig('jac-panel', t.alt.panel)) +
+    step(4, t.j4[0], t.j4[1], fig('jac-bubbles', t.alt.bub, '', 'crop'), `<div class="levels">${t.lv.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`) +
+    step(5, t.j5[0], t.j5[1], fig('jac-cover', t.alt.cover));
+  if (id === 'pool') return head(t.tiles.pool, t.poolSub) +
+    `<div class="card"><div class="rule-row"><div class="rule-icon-box" aria-hidden="true">🗝️</div><div class="rule-text">${esc(t.poolTxt)}</div></div><div class="rule-row"><div class="rule-icon-box" aria-hidden="true">🕘</div><div class="rule-text">${esc(t.poolHours)}</div></div>` +
+    fig('map', t.alt.map, tag(31,9,t.pinHouse,'red') + tag(38,63,t.pinPool,'blue')) + fig('pool', t.alt.pool, '', 'crop') + `</div>`;
+  if (id === 'house') return head(t.houseH, t.houseSub) +
+    `<div class="card">${t.house.map(([i,a,b]) => `<div class="rule-row"><div class="rule-icon-box" aria-hidden="true">${i}</div><div class="rule-text"><b>${esc(a)}</b>${esc(b)}</div></div>`).join('')}${fig('futbolin', t.alt.fut, '', 'crop')}</div>`;
+  if (id === 'rules') return head(t.rulesH, t.rulesSub) +
+    `<div class="card">${t.rules.map(([i,a]) => `<div class="rule-row"><div class="rule-icon-box" aria-hidden="true">${i}</div><div class="rule-text">${esc(a)}</div></div>`).join('')}</div>`;
+  if (id === 'out') { const items = [...t.out, t.outKeys[v]]; return head(t.outH, t.outSub) +
+    `<div class="card"><div class="card-label">${esc(t.outLabel)}</div>${items.map((x,i) => `<label class="check-row"><input type="checkbox" id="co-${i}" ${st.checks['co-'+i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div>` +
+    `<div class="dark-card farewell"><div class="farewell-stars" aria-hidden="true">★★★★★</div><p class="farewell-text">${t.farewell}</p><p class="farewell-sub">${esc(t.farewellSub)}</p></div>`; }
+  if (id === 'near') return head(t.nearH, t.nearSub) + NEAR.map(([c, list]) => `<div class="cat-label">${esc(t.cat[c])}</div>` + list.map(([i,n,u]) => `<a class="link-item" href="${u}" target="_blank" rel="noopener"><div class="link-icon-box" aria-hidden="true">${i}</div><div class="link-label">${esc(n[0]==='@' ? t[n.slice(1)] : n)}</div><div class="link-chevron" aria-hidden="true">›</div></a>`).join('')).join('');
+  return head(t.helpH, t.helpSub) +
+    `<div class="dark-card"><div class="contact-avatar" aria-hidden="true">👤</div><div class="contact-name">Jordan B.</div><div class="contact-role">${esc(t.role)}</div><a class="wa-btn" href="https://wa.me/${WA}" target="_blank" rel="noopener">${esc(t.wa)}</a><div class="wa-num">${WA_TXT}</div></div>` +
+    `<div class="card"><div class="card-label">${esc(t.locLabel)}</div><div class="info-row"><div class="info-icon-box" aria-hidden="true">📍</div><div class="info-val">${esc(ADDR)}</div></div><a class="dark-btn" href="${MAPS}" target="_blank" rel="noopener">🗺️ ${esc(t.maps)}</a><button class="ghost-btn" data-copy="${esc(ADDR)}">${esc(t.copyAddr)}</button></div>`;
+}
+
+function render(){
+  const t = T[st.lang];
+  document.documentElement.lang = st.lang;
+  ['eyebrow','welcome','season'].forEach(k => $('t-'+k).textContent = t[k]);
+  document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === st.lang));
+  const open = !!st.d;
+  $('lock').hidden = open; $('app').hidden = !open;
+  if (!open) {
+    $('heroPills').innerHTML = `<span class="hero-pill"><span aria-hidden="true">📍</span> Faro de Cullera, Valencia</span>`;
+    $('t-pin-label').textContent = t.pinLabel; $('t-pin-title').textContent = t.pinTitle; $('t-pin-sub').textContent = t.pinSub; $('t-pin-btn').textContent = t.pinBtn; $('pinHelp').textContent = t.pinHelp;
+    if ($('pinMsg').textContent) $('pinMsg').textContent = t.pinBad;
+    return;
+  }
+  const v = st.d.v;
+  const dots = v === 'villa' ? '<span class="dot red"></span><span class="dot blue"></span>' : `<span class="dot ${v==='arriba'?'red':'blue'}"></span>`;
+  $('heroPills').innerHTML = `<span class="hero-pill stay">${dots} ${esc(t.stays[v])}</span><button class="out-btn" data-act="logout">${esc(t.logout)}</button>`;
+  $('grid').innerHTML = TILES.map(([id, icon]) => `<button class="nav-card" data-sec="${id}" aria-current="${id===st.sec}" aria-controls="sections"><span class="nav-card-icon" aria-hidden="true">${icon}</span><span class="nav-card-label">${esc(t.tiles[id])}</span></button>`).join('');
+  $('sections').innerHTML = `<section class="section" id="sec-${st.sec}" tabindex="-1">${sections(st.sec)}</section>`;
+}
+
+function show(id){
+  st.sec = id; render();
+  const y = $('grid').getBoundingClientRect().bottom + window.scrollY - 6;
+  window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $('sec-'+id)?.focus({ preventScroll: true });
+}
+
+function toast(m){ const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); }
+
+$('pinForm').addEventListener('submit', e => { e.preventDefault(); tryPin($('pin').value.trim()); });
+$('pin').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,4); if (e.target.value.length === 4) tryPin(e.target.value); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.l) { st.lang = b.dataset.l; store.set('lang', st.lang); render(); }
+  else if (b.dataset.sec) show(b.dataset.sec);
+  else if (b.dataset.act === 'logout') { st.d = null; st.checks = {}; store.del('unlock'); store.del('checks'); $('pin').value = ''; $('pinMsg').textContent = ''; render(); }
+  else if (b.dataset.copy !== undefined) { const txt = b.dataset.copy; Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => toast(T[st.lang].copied + ' ✓')).catch(() => toast(txt)); }
+});
+document.addEventListener('change', e => { if (e.target.matches('.check-row input')) { st.checks[e.target.id] = e.target.checked; store.set('checks', JSON.stringify(st.checks)); } });
+
+function start(h){
+  st.lang = h.lang || pickLang();
+  st.sec = h.sec || 'arr';
+  try { st.checks = h.checks || JSON.parse(store.get('checks') || '{}'); } catch(e) { st.checks = {}; }
+  try { const u = JSON.parse(store.get('unlock') || 'null'); if (u && u.v) st.d = u; } catch(e) {}
+  render();
+  // Enlace directo con el PIN: .../villacullera/#p=1234
+  const m = location.hash.match(/p=(\d{4})/);
+  if (m) { history.replaceState(null, '', location.pathname + location.search); if (!st.d) { $('pin').value = m[1]; tryPin(m[1]); } }
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ lang: st.lang, sec: st.sec, checks: st.checks }));
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 }
 </script>
 </body>
